@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #ffffff;
@@ -23,4 +25,45 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+:root{
+  --page-bg:#0B0F14;       
+  --ticket-red:#E3181F;
+  --ticket-cream:#F2E7D2;
+  --ticket-gray:#E6E6E6;
+}
+
+.ticket-wrap{
+  position:relative;
+  
+
+  
+}
+
+
+
+.ticket-wrap::before,
+.ticket-wrap::after{
+  content:"";
+  position:absolute;
+  top:-10px;
+  bottom:-10px;
+  width:28px;
+  background:
+    radial-gradient(circle, var(--page-bg) 11px, transparent 12px)
+    50% 0/28px 30px repeat-y;
+  pointer-events:none;
+  z-index:9;
+}
+.ticket-wrap::before{ left:-14px; }
+.ticket-wrap::after{ right:-14px; }
+
+.ticket-perf{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:34%;
+  width:0;
+  border-left:3px dotted rgba(0, 0, 0, 0.55);
+  z-index:8;
 }
